@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Lapangan — Futsal Admin</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .star-display {
+      display: inline-flex;
+      gap: 2px;
+      font-size: 15px;
+    }
+
+    .star-display .star {
+      color: var(--gray-200);
+    }
+
+    .star-display .star.filled {
+      color: #f59e0b;
+    }
+
+    .rating-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .rating-bar-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-600);
+      width: 20px;
+      text-align: right;
+    }
+
+    .rating-bar-track {
+      flex: 1;
+      height: 8px;
+      background: var(--gray-100);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .rating-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border-radius: 99px;
+      transition: width .5s ease;
+    }
+
+    .rating-bar-count {
+      font-size: 12px;
+      color: var(--gray-400);
+      width: 28px;
+    }
+
+    .avg-rating-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, .35);
+      flex-shrink: 0;
+    }
+
+    .avg-rating-circle .avg-num {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .avg-rating-circle .avg-label {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: .85;
+    }
+
+    .review-summary-card {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .rating-bars {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .comment-cell {
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--gray-600);
+      font-size: 13px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚽</div>
+      <h1>FUTSAL<br>ADMIN</h1>
+      <p>Panel Pengelola</p>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Menu Utama</span>
+      <a href="kalender.html" class="nav-link">
+        <span class="nav-icon">📅</span>
+        <span>Kalender Booking</span>
+      </a>
+      <a href="lapangan.html" class="nav-link">
+        <span class="nav-icon">🏟️</span>
+        <span>Kelola Lapangan</span>
+      </a>
+      <a href="Konfirmasi.html" class="nav-link">
+        <span class="nav-icon">💰</span>
+        <span>Konfirmasi DP</span>
+      </a>
+      <a href="review.html" class="nav-link active">
+        <span class="nav-icon">⭐</span>
+        <span>Review</span>
+      </a>
+      <a href="index.html" class="nav-link">
+        <span class="nav-icon">👥</span>
+        <span>Data User</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">v1.0.0 &copy; Futsal Admin</div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrapper">
+    <header class="page-header">
+      <div class="page-header-left">
+        <h2>Review Lapangan</h2>
+        <p>Kelola ulasan dan rating dari penyewa</p>
+      </div>
+      <div class="filter-bar">
+        <select class="form-control" id="filterLapangan" onchange="applyFilter()" style="min-width:180px;">
+          <option value="">Semua Lapangan</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" onclick="loadReviews()">🔄 Refresh</button>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Stats -->
+      <div class="stats-grid" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-icon yellow">⭐</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statTotal">—</div>
+            <div class="stat-label">Total Review</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">📊</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statAvgRating">—</div>
+            <div class="stat-label">Rating Rata-rata</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue" style="background:#dbeafe;">🏟️</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statLapangan">—</div>
+            <div class="stat-label">Lapangan Direview</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rating Summary per Lapangan -->
+      <div class="card" id="ratingSummaryCard" style="margin-bottom:24px;display:none;">
+        <div class="card-header">
+          <span class="card-title">Distribusi Rating</span>
+          <span id="summaryLapanganName" style="font-size:12px;color:var(--gray-400);"></span>
+        </div>
+        <div class="card-body" style="padding:20px 24px;">
+          <div class="review-summary-card">
+            <div class="avg-rating-circle" id="avgCircle">
+              <span class="avg-num" id="avgNum">—</span>
+              <span class="avg-label">/ 5.0</span>
+            </div>
+            <div class="rating-bars" id="ratingBars">
+              <!-- injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Daftar Review</span>
+          <span id="reviewCount" style="font-size:12px;color:var(--gray-400);">0 review</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Lapangan</th>
+                <th>Penyewa</th>
+                <th>Rating</th>
+                <th>Komentar</th>
+                <th>Tanggal</th>
+                <th>Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="reviewTableBody">
+              <tr>
+                <td colspan="7">
+                  <div class="empty-state">
+                    <div class="empty-icon">⏳</div>
+                    <p>Memuat data review...</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header">
+        <span class="modal-title">Hapus Review</span>
+        <button class="modal-close" onclick="closeModal('deleteModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--gray-600);">
+          Yakin ingin menghapus review dari <strong id="deleteReviewUser"></strong>?
+          Tindakan ini tidak dapat dibatalkan.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('deleteModal')">Batal</button>
+        <button class="btn btn-danger" id="deleteConfirmBtn">🗑️ Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="shared.js"></script>
+  <script src="review.js"></script>
+</body>
+
+</html>

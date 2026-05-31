@@ -26,9 +26,13 @@ formulir.addEventListener("submit", async (e) => {
 
   const elemenName = document.querySelector("#name");
   const elemenEmail = document.querySelector("#email");
+  const elemenPassword = document.querySelector("#password");
+  const elemenConfirmPassword = document.querySelector("#confirmPassword");
 
   const username = elemenName.value.trim();
   const email = elemenEmail.value.trim();
+  const password = elemenPassword.value.trim();
+  const confirmPassword = elemenConfirmPassword.value.trim();
   const id = elemenName.dataset.id || "";
 
   if (!username || !email) {
@@ -36,19 +40,36 @@ formulir.addEventListener("submit", async (e) => {
     return;
   }
 
+  // Validasi password saat edit
+  if (id && password && password !== confirmPassword) {
+    showToast("Password dan konfirmasi password tidak cocok.", "warning");
+    return;
+  }
+
+  // Saat tambah user baru, password wajib
+  if (!id && !password) {
+    showToast("Password wajib diisi untuk user baru.", "warning");
+    return;
+  }
+
   setLoading(true);
   try {
     if (id === "") {
-      await window.api.post("/users", { username, email });
+      const payload = { username, email, password };
+      await window.api.post("/users", payload);
       showToast(`User "${username}" berhasil ditambahkan. ✅`, "success");
     } else {
-      await window.api.put(`/users/${id}`, { username, email });
+      const payload = { username, email };
+      if (password) payload.password = password;
+      await window.api.put(`/users/update/${id}`, payload);
       showToast(`User "${username}" berhasil diperbarui. ✅`, "success");
     }
 
     elemenName.dataset.id = "";
     elemenName.value = "";
     elemenEmail.value = "";
+    elemenPassword.value = "";
+    elemenConfirmPassword.value = "";
     setFormMode("add");
     getUser();
   } catch (error) {
@@ -186,10 +207,17 @@ function editUser() {
 
       const elemenName = document.querySelector("#name");
       const elemenEmail = document.querySelector("#email");
+      const elemenPassword = document.querySelector("#password");
+      const elemenConfirmPassword = document.querySelector("#confirmPassword");
 
       elemenName.dataset.id = id;
       elemenName.value = username;
       elemenEmail.value = email;
+      elemenPassword.value = "";
+      elemenConfirmPassword.value = "";
+
+      // Tampilkan confirm password field
+      document.getElementById("confirmPasswordGroup").style.display = "";
 
       setFormMode("edit", username);
       document.querySelector(".form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -209,9 +237,14 @@ function filterUsers() {
 function resetForm() {
   const elemenName = document.querySelector("#name");
   const elemenEmail = document.querySelector("#email");
+  const elemenPassword = document.querySelector("#password");
+  const elemenConfirmPassword = document.querySelector("#confirmPassword");
   elemenName.dataset.id = "";
   elemenName.value = "";
   elemenEmail.value = "";
+  elemenPassword.value = "";
+  elemenConfirmPassword.value = "";
+  document.getElementById("confirmPasswordGroup").style.display = "none";
   setFormMode("add");
 }
 

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Futsal Admin</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-700) 0%, var(--green-900, #064e3b) 100%);
+      padding: 24px;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
+      width: 100%;
+      max-width: 420px;
+      padding: 48px 40px 40px;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .login-brand-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, .35);
+    }
+
+    .login-brand h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gray-900);
+      letter-spacing: -.3px;
+      margin-bottom: 4px;
+    }
+
+    .login-brand p {
+      font-size: 13px;
+      color: var(--gray-400);
+    }
+
+    .login-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+
+    .login-subtitle {
+      font-size: 13px;
+      color: var(--gray-400);
+      margin-bottom: 28px;
+    }
+
+    .login-form .form-group {
+      margin-bottom: 16px;
+    }
+
+    .login-form .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .login-form .form-control {
+      font-size: 14px;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .login-error {
+      display: none;
+      background: #fee2e2;
+      border: 1.5px solid #fca5a5;
+      color: #b91c1c;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--gray-300);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon">⚽</div>
+      <h1>FUTSAL ADMIN</h1>
+      <p>Panel Pengelola Lapangan</p>
+    </div>
+
+    <div class="login-title">Selamat Datang</div>
+    <div class="login-subtitle">Masuk untuk melanjutkan ke panel admin</div>
+
+    <form class="login-form" id="loginForm" onsubmit="submitLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Username / Email</label>
+        <input class="form-control" id="loginUsername" type="text" placeholder="Masukkan username atau email"
+          autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-control" id="loginPassword" type="password" placeholder="Masukkan password"
+          autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-login" id="loginBtn">🔐 Masuk</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+
+    <div class="login-footer">v1.0.0 &copy; Futsal Admin &mdash; Hanya untuk pengelola</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="shared.js"></script>
+  <script src="login.js"></script>
+</body>
+
+</html>

@@ -114,7 +114,7 @@ async function fetchBookingsForPeriod() {
         endDate.setDate(monday.getDate() + 6);
     }
 
-    const bookings = [];
+    const bookingsMap = new Map(); // key: bookingId — prevent duplicates
     const dateRange = getDatesInRange(startDate, endDate);
 
     await Promise.all(
@@ -127,7 +127,12 @@ async function fetchBookingsForPeriod() {
                         });
                         const dayBookings = res.data?.data || res.data || [];
                         dayBookings.forEach(b => {
-                            bookings.push({ ...b, lapanganId, tanggal: dateStr });
+                            const bookingId = b.id || b._id;
+                            // Use the date from the booking data itself if available, fallback to query date
+                            const bookingTanggal = b.tanggal || b.date || dateStr;
+                            if (!bookingsMap.has(bookingId)) {
+                                bookingsMap.set(bookingId, { ...b, lapanganId, tanggal: bookingTanggal });
+                            }
                         });
                     } catch (_) { /* skip */ }
                 })
@@ -135,7 +140,7 @@ async function fetchBookingsForPeriod() {
         })
     );
 
-    return bookings;
+    return Array.from(bookingsMap.values());
 }
 
 function getDatesInRange(start, end) {

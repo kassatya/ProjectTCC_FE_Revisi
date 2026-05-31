@@ -130,9 +130,13 @@
         <span class="nav-icon">🏟️</span>
         <span>Kelola Lapangan</span>
       </a>
-      <a href="konfirmasi-dp.html" class="nav-link">
+      <a href="Konfirmasi.html" class="nav-link">
         <span class="nav-icon">💰</span>
         <span>Konfirmasi DP</span>
+      </a>
+      <a href="review.html" class="nav-link">
+        <span class="nav-icon">⭐</span>
+        <span>Review</span>
       </a>
       <a href="index.html" class="nav-link active">
         <span class="nav-icon">👥</span>
@@ -227,6 +231,17 @@
               <div class="form-group">
                 <label class="form-label">Email <span style="color:var(--red-500);">*</span></label>
                 <input class="form-control" id="email" type="email" placeholder="email@contoh.com" autocomplete="off" />
+              </div>
+              <div class="form-group" id="passwordGroup">
+                <label class="form-label">Password Baru <span id="passwordRequired"
+                    style="color:var(--red-500);display:none;">*</span></label>
+                <input class="form-control" id="password" type="password" placeholder="Biarkan kosong jika tidak diubah"
+                  autocomplete="new-password" />
+              </div>
+              <div class="form-group" id="confirmPasswordGroup" style="display:none;">
+                <label class="form-label">Konfirmasi Password <span style="color:var(--red-500);">*</span></label>
+                <input class="form-control" id="confirmPassword" type="password" placeholder="Ulangi password baru"
+                  autocomplete="new-password" />
               </div>
               <div style="display:flex;gap:10px;margin-top:8px;">
                 <button type="button" class="btn btn-secondary" style="flex:1;" onclick="resetForm()">Reset</button>
